@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Screen Recorder</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Floating Toolbar -->
+        <div class="toolbar" id="toolbar">
+            <!-- Source Controls -->
+            <div class="toolbar-group">
+                <button id="toggle-mic" class="tool-btn" title="Toggle Microphone">
+                    <span class="material-icons-round">mic_off</span>
+                </button>
+                <button id="toggle-audio" class="tool-btn" title="Toggle System Audio">
+                    <span class="material-icons-round">volume_off</span>
+                </button>
+                <button id="toggle-webcam" class="tool-btn" title="Toggle Webcam">
+                    <span class="material-icons-round">videocam_off</span>
+                </button>
+            </div>
+
+            <!-- Recording Controls -->
+            <div class="toolbar-group hidden" id="recording-controls">
+                <button id="btn-restart" class="tool-btn" title="Restart Recording">
+                    <span class="material-icons-round">refresh</span>
+                </button>
+                <button id="btn-pause" class="tool-btn" title="Pause">
+                    <span class="material-icons-round">pause</span>
+                </button>
+                <button id="btn-resume" class="tool-btn hidden" title="Resume">
+                    <span class="material-icons-round">play_arrow</span>
+                </button>
+            </div>
+
+            <button id="btn-stop" class="tool-btn btn-stop hidden">
+                <span class="material-icons-round">stop</span>
+                <span>Stop</span>
+            </button>
+        </div>
+
+        <!-- Main Recording Frame -->
+        <div class="recorder-frame">
+            <h1 id="app-title">Screen Recorder</h1>
+
+            <!-- Idle Start Button -->
+            <div id="start-overlay">
+                <button id="btn-start" class="big-start-btn">
+                    <span class="material-icons-round">radio_button_checked</span>
+                    Start Recording
+                </button>
+                <!-- Gallery Link/Trigger could go here -->
+            </div>
+
+            <!-- Preview Video -->
+            <video id="preview-video" class="video-layer" autoplay muted playsinline></video>
+
+            <!-- Timer Overlay -->
+            <div id="timer" class="timer-display hidden">00:00:00</div>
+
+            <!-- Webcam Overlay -->
+            <div id="webcam-overlay" class="hidden">
+                <video id="webcam-video" autoplay muted playsinline></video>
+            </div>
+        </div>
+
+        <!-- Hidden Gallery Container for Logic (Optional: Floating Gallery could be added later) -->
+        <div id="recordings-list" style="display:none;"></div>
+        <div class="recordings-grid" style="display:none;"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
